@@ -215,6 +215,16 @@ public class MujocoMultiBodyDynamicsWorld
       return set ? flags | bit : flags & ~bit;
    }
 
+   /**
+    * Recomputes every derived quantity (kinematics, contacts, accelerations, {@code cfrc_ext}) from
+    * the current {@code qpos} / {@code qvel} without advancing time.
+    */
+   public void forward()
+   {
+      Mujoco.mj_forward(model, data);
+      Mujoco.mj_rnePostConstraint(model, data);
+   }
+
    private boolean warnedShortSolrefTimeconst = false;
 
    /**

@@ -154,6 +154,11 @@ public class MujocoMultiBodyRobot
       return index == null ? -1 : index;
    }
 
+   public String getRobotName()
+   {
+      return robotName;
+   }
+
    public static final class JointAddress
    {
       public final String name;

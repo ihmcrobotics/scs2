@@ -7,8 +7,8 @@ import us.ihmc.log.LogTools;
 import us.ihmc.scs2.simulation.mujoco.Mujoco;
 import us.ihmc.scs2.simulation.mujoco.Mujoco.mjData;
 import us.ihmc.scs2.simulation.mujoco.Mujoco.mjModel;
-import us.ihmc.scs2.simulation.mujoco.Mujoco.mjSolverStat_;
-import us.ihmc.scs2.simulation.mujoco.Mujoco.mjWarningStat_;
+import us.ihmc.scs2.simulation.mujoco.Mujoco.mjSolverStat;
+import us.ihmc.scs2.simulation.mujoco.Mujoco.mjWarningStat;
 import java.util.concurrent.TimeUnit;
 
 import us.ihmc.scs2.session.YoTimer;
@@ -87,8 +87,8 @@ public class MujocoStatistics
    private final org.bytedeco.javacpp.DoublePointer contactForceScratch = new org.bytedeco.javacpp.DoublePointer(6);
    // Cached JavaCPP wrappers over mjData's stat arrays; the mjData arena is stable for the life of
    // the model, so binding once keeps the per-tick loop allocation-free.
-   private mjWarningStat_ warningStats;
-   private mjSolverStat_ solverStats;
+   private mjWarningStat warningStats;
+   private mjSolverStat solverStats;
 
    public MujocoStatistics(YoRegistry parentRegistry)
    {
@@ -151,8 +151,8 @@ public class MujocoStatistics
    {
       this.model = model;
       this.data = data;
-      warningStats = new mjWarningStat_(data.warning(0));
-      solverStats = new mjSolverStat_(data.solver(0));
+      warningStats = new mjWarningStat(data.warning(0));
+      solverStats = new mjSolverStat(data.solver(0));
    }
 
    /** Scans mjData.contact for the tick's worst penetration and force; cheap, ncon is small. */
